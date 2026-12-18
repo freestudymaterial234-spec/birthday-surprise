@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6d28d9">
+<title>Happy Birthday! 🎂</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body{overflow:hidden;color:#fff;background:radial-gradient(circle at 15% 15%,#ff8acb 0,transparent 28%),radial-gradient(circle at 85% 20%,#7c5cff 0,transparent 30%),linear-gradient(135deg,#24104f,#6b21a8 55%,#ec4899);display:grid;place-items:center}
+.card{position:relative;z-index:2;text-align:center;width:min(92vw,720px);padding:clamp(24px,6vw,54px) 20px;border:1px solid #ffffff55;border-radius:30px;background:#ffffff18;backdrop-filter:blur(10px);box-shadow:0 24px 80px #16052f66}
+h1{font-size:clamp(2.7rem,10vw,6rem);line-height:.98;margin:10px 0 18px;font-weight:1000;letter-spacing:-.055em;text-shadow:0 5px 0 #9d174d,0 12px 35px #ffb4e6}
+.sub{font-size:clamp(1.05rem,3vw,1.4rem);margin:0 auto 20px;max-width:520px}
+.cake{font-size:clamp(4rem,13vw,7rem);filter:drop-shadow(0 8px 12px #32104b66);animation:bounce 2s infinite}
+button{border:0;border-radius:999px;padding:14px 24px;margin:7px;background:#fff;color:#8b1c88;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 8px 25px #26083c55}
+button:active{transform:scale(.97)}.hint{font-size:.85rem;opacity:.85;margin-top:16px}
+.balloon{position:absolute;bottom:-160px;width:58px;height:72px;border-radius:50% 50% 45% 45%;opacity:.9;animation:float linear infinite;z-index:1}
+.balloon:after{content:"";position:absolute;left:50%;top:70px;height:90px;border-left:1px solid #ffffff99}
+.b1{left:7%;background:#ff6b9d;animation-duration:13s}.b2{left:22%;background:#ffd166;animation-duration:17s;animation-delay:-5s}.b3{left:78%;background:#7ee8fa;animation-duration:15s;animation-delay:-8s}.b4{left:91%;background:#c4a1ff;animation-duration:19s;animation-delay:-3s}
+.spark{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:47px 47px;opacity:.22;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-125vh) rotate(12deg)}}@keyframes bounce{50%{transform:translateY(-10px) rotate(2deg)}}@keyframes twinkle{to{opacity:.48}}
+.confetti{position:fixed;top:-15px;width:9px;height:14px;z-index:5;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(800deg);opacity:.8}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="spark"></div>
+<div class="balloon b1"></div><div class="balloon b2"></div><div class="balloon b3"></div><div class="balloon b4"></div>
+<main class="card">
+  <div class="cake">🎂</div>
+  <h1>HAPPY<br>BIRTHDAY!</h1>
+  <p class="sub">Wishing you a day full of smiles, love, laughter and magical moments! 💖</p>
+  <div style="font-size:2rem">🎈 🎁 🥳 🎉</div>
+  <button id="party">🎊 Celebrate!</button>
+  <button id="music">♫ Play birthday tune</button>
+  <div class="hint">Made with lots of love ❤️</div>
+</main>
+<script>
+const colors=['#ff4d8d','#ffd166','#7ee8fa','#c4a1ff','#a3e635','#ffffff'];
+function burst(count=90){
+ for(let i=0;i<count;i++){
+  const el=document.createElement('i');el.className='confetti';
+  el.style.left=Math.random()*100+'vw';el.style.background=colors[Math.floor(Math.random()*colors.length)];
+  el.style.setProperty('--drift',(Math.random()*240-120)+'px');
+  el.style.animationDuration=(3+Math.random()*3)+'s';el.style.animationDelay=(Math.random()*.8)+'s';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),7000);
+ }
+}
+burst(120);setInterval(()=>burst(24),4500);
+document.getElementById('party').addEventListener('click',()=>burst(180));
+let audioCtx=null,playing=false,loop=null;
+const notes=[523.25,523.25,587.33,523.25,698.46,659.25,523.25,523.25,587.33,523.25,783.99,698.46];
+function tune(){
+ if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ let t=audioCtx.currentTime;
+ notes.forEach((n,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=n;g.gain.setValueAtTime(.0001,t+i*.28);g.gain.exponentialRampToValueAtTime(.12,t+i*.28+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.28+.23);o.connect(g);g.connect(audioCtx.destination);o.start(t+i*.28);o.stop(t+i*.28+.25)});
+}
+document.getElementById('music').addEventListener('click',()=>{tune();document.getElementById('music').textContent='♫ Play tune again'});
+</script>
+</body></html>
